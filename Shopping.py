@@ -10,7 +10,7 @@ try:
 except FileExistsError:
     print("file Already Exist")
  
- import os
+
 
 def shopping_manager():
     file_name = "shopping_list.txt"
@@ -36,3 +36,30 @@ def shopping_manager():
             with open(file_name, "a") as f:
                 f.write(f"{item} | {qty}\n")
     
+        elif choice == '3':
+
+            if os.path.exists(file_name):
+                with open(file_name, "r") as f:
+                    content = f.readlines()
+                    print("\n" + "".join(content))
+                    print(f"Total Items: {len(content) - 1}")
+            else:
+                print("File not found. Initialize it first.")
+
+        elif choice == '4':
+            search = input("Search for/Delete which item?: ")
+            with open(file_name, "r") as f:
+                lines = f.readlines()
+
+            with open(file_name, "w") as f:
+                for line in lines:
+                    if search.lower() not in line.lower():
+                        f.write(line)
+                    else:
+                        print(f"Found and removed: {line.strip()}")
+
+        elif choice == '5':
+            break
+
+if __name__ == "__main__":
+    shopping_manager()
